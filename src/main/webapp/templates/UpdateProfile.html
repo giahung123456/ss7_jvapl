@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form action="/merchant/update-profile" method="POST">
+    <label>Tên cửa hàng:</label>
+    <input type="text" name="name" />
+
+    <label>Số điện thoại:</label>
+    <input type="text" name="phone" />
+
+    <label>Đang mở cửa:</label>
+    <input type="checkbox" name="active" value="true" />
+
+    <button type="submit">Lưu thông tin</button>
+</form>
+</body>
+</html>

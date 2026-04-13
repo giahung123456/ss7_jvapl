@@ -1,0 +1,16 @@
+
+
+Phần 1: Phân tích logic (Trace code)
+1. Tại sao "Tên cửa hàng" luôn bị null?
+Nguyên nhân: Tên thuộc tính trong Class Model và tên name trong thẻ HTML không khớp nhau.
+
+Trong class RestaurantProfile, thuộc tính được khai báo là: private String name;.
+
+Trong HTML, thẻ input lại đặt là: name="restaurantName".
+
+Cơ chế: Spring sử dụng reflection để tìm các phương thức setName() tương ứng với name từ request. Vì không tìm thấy trường restaurantName trong Model, Spring không thể map dữ liệu vào, dẫn đến giá trị mặc định là null.
+
+2. Tại sao checkbox active hoạt động không đúng?
+Nguyên nhân 1 (Kiểu dữ liệu): Trong HTML, thẻ checkbox đang để value="MỞ_CỬA". Tuy nhiên, trong Model, active là kiểu boolean. Spring không thể tự hiểu chuỗi "MỞ_CỬA" là true hay false.
+
+Nguyên nhân 2 (Cơ chế Checkbox): Trong HTML thuần, nếu checkbox không được tích, trình duyệt sẽ không gửi field đó lên server. Nếu Model không xử lý mặc định, nó có thể gây sai lệch logic.

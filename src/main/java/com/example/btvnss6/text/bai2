@@ -1,0 +1,14 @@
+
+
+Phần 1: Phân tích logic
+1. Nguyên tắc lập trình bị vi phạm
+Việc lặp lại đoạn code model.addAttribute("categories", ...) ở cả 3 hàm đang vi phạm nguyên tắc DRY (Don't Repeat Yourself) - Đừng lặp lại chính mình.
+
+2. Rủi ro về mặt bảo trì khi hệ thống mở rộng
+Nếu sau này nhà hàng mở rộng ra 20 trang hoặc cần thay đổi danh sách nhóm món ăn (ví dụ: thêm nhóm "Lẩu", đổi tên "Topping" thành "Món phụ"), bạn sẽ gặp các rủi ro sau:
+
+Dễ sai sót: Bạn phải đi tìm và sửa thủ công ở 20 nơi khác nhau. Chỉ cần quên 1 chỗ là giao diện trang đó sẽ bị lỗi hoặc hiển thị dữ liệu cũ.
+
+Khó kiểm soát: Code bị "rác", gây khó khăn cho việc đọc hiểu logic chính của Controller (vốn chỉ nên tập trung vào điều hướng).
+
+Vi phạm tính đóng gói: Logic lấy dữ liệu danh mục nên được tập trung về một mối thay vì rải rác khắp nơi.
